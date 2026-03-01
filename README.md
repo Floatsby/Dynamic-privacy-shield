@@ -8,11 +8,17 @@ CCTV and facial recognition systems are increasingly common, raising privacy con
 ## Solution
 Dynamic Privacy Shield detects facial landmarks and distorts key recognition features in real-time.
 
-## Features
-- Real-time face detection
-- Facial landmark detection
-- Targeted privacy distortion
-- Adversarial protection against recognition models
+
+Real-time face distortion system using:
+- MediaPipe BlazeFace
+- YOLOv8 camera detection
+- Dynamic adversarial masking
+
+Modes:
+- Live webcam
+- Image testing
+
+Press Q to quit live mode.
 
 ## Tech Stack
 - Python
@@ -24,3 +30,19 @@ Dynamic Privacy Shield detects facial landmarks and distorts key recognition fea
 
 pip install -r requirements.txt
 python privacy_shield.py
+
+## Live Loop 
+- If fails: Add
+- result = face_detector.detect_for_video(mp_image, timestamp)
+
+print("Faces detected:", 
+      len(result.detections) if result.detections else 0)
+
+if result.detections:
+    for detection in result.detections:
+
+
+
+
+
+
